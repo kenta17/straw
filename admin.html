@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin – Strawberry Cream Bites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-light:#ffe4f0; --pink:#f472b6; --pink-dark:#db2777;
+      --rose:#e11d6a; --brown:#5c2d1e; --brown-mid:#7c4030;
+      --cream:#fff5f8; --white:#ffffff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--brown);min-height:100vh;}
+
+    /* ===== LOGIN ===== */
+    #login-screen {
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,#fce7f3,#fbcfe8,#f9a8d4);
+    }
+    .login-box {
+      background:var(--white); border-radius:24px; padding:40px 36px;
+      box-shadow:0 8px 32px rgba(219,39,119,.2); width:100%; max-width:380px;
+      text-align:center;
+    }
+    .login-box img { width:110px; border-radius:50%; margin-bottom:16px; box-shadow:0 4px 16px rgba(219,39,119,.25); }
+    .login-box h2 { font-family:'Pacifico',cursive; color:var(--rose); font-size:1.5rem; margin-bottom:4px; }
+    .login-box p  { color:var(--brown-mid); font-size:.9rem; margin-bottom:24px; }
+    .login-box input {
+      width:100%; padding:12px 16px; border:2px solid #fce7f3; border-radius:12px;
+      font-family:'Nunito',sans-serif; font-size:.95rem; color:var(--brown);
+      background:var(--cream); outline:none; margin-bottom:14px; transition:border .2s;
+    }
+    .login-box input:focus { border-color:var(--pink); }
+    .login-btn {
+      width:100%; background:var(--pink-dark); color:var(--white);
+      border:none; border-radius:22px; padding:13px; font-weight:800;
+      font-size:1rem; cursor:pointer; transition:background .2s;
+    }
+    .login-btn:hover { background:var(--rose); }
+    .login-error {
+      color:var(--rose); font-size:.85rem; font-weight:700;
+      margin-top:10px; display:none;
+    }
+
+    /* ===== PANEL ===== */
+    #admin-panel { display:none; }
+    .admin-nav {
+      background:var(--brown); color:var(--white);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 32px;
+    }
+    .admin-nav .brand { font-family:'Pacifico',cursive; color:var(--pink); font-size:1.1rem; }
+    .admin-nav .user  { font-size:.88rem; opacity:.8; }
+    .logout-btn {
+      background:var(--pink-dark); color:var(--white);
+      border:none; border-radius:20px; padding:7px 18px;
+      font-weight:700; cursor:pointer; font-size:.85rem;
+      transition:background .2s;
+    }
+    .logout-btn:hover { background:var(--rose); }
+
+    .admin-body { max-width:800px; margin:0 auto; padding:40px 20px; }
+    .admin-body h1 { font-family:'Pacifico',cursive; color:var(--rose); font-size:1.8rem; margin-bottom:6px; }
+    .admin-body .sub { color:var(--brown-mid); margin-bottom:32px; font-size:.95rem; }
+
+    .price-card {
+      background:var(--white); border-radius:18px; padding:24px 28px;
+      box-shadow:0 4px 18px rgba(219,39,119,.1); margin-bottom:18px;
+      display:flex; align-items:center; justify-content:space-between; gap:20px;
+      flex-wrap:wrap;
+    }
+    .price-card .info { flex:1; }
+    .price-card .info h3 { font-size:1.05rem; color:var(--brown); margin-bottom:2px; }
+    .price-card .info p  { font-size:.82rem; color:var(--brown-mid); }
+    .price-card .input-group { display:flex; align-items:center; gap:10px; }
+    .price-card .input-group label { font-weight:700; color:var(--brown-mid); font-size:.88rem; white-space:nowrap; }
+    .price-card input[type=number] {
+      width:100px; padding:9px 12px; border:2px solid #fce7f3;
+      border-radius:10px; font-family:'Nunito',sans-serif; font-size:1rem;
+      font-weight:800; color:var(--brown); background:var(--cream);
+      outline:none; transition:border .2s;
+    }
+    .price-card input[type=number]:focus { border-color:var(--pink); }
+    .price-card .bs { font-weight:800; color:var(--brown-mid); }
+
+    .save-btn {
+      width:100%; background:var(--pink-dark); color:var(--white);
+      border:none; border-radius:22px; padding:14px;
+      font-weight:800; font-size:1rem; cursor:pointer;
+      margin-top:8px; transition:background .2s;
+      box-shadow:0 4px 16px rgba(219,39,119,.3);
+    }
+    .save-btn:hover { background:var(--rose); }
+
+    .success-msg {
+      background:#d1fae5; color:#065f46; border-radius:14px;
+      padding:14px 20px; font-weight:700; text-align:center;
+      margin-top:16px; display:none; font-size:.95rem;
+    }
+
+    .section-title {
+      font-family:'Pacifico',cursive; color:var(--rose);
+      font-size:1.1rem; margin:28px 0 14px;
+      border-bottom:2px dashed #fce7f3; padding-bottom:8px;
+    }
+
+    .change-pass-box {
+      background:var(--white); border-radius:18px; padding:24px 28px;
+      box-shadow:0 4px 18px rgba(219,39,119,.1); margin-top:8px;
+    }
+    .change-pass-box h3 { color:var(--rose); font-size:1rem; margin-bottom:16px; }
+    .change-pass-box input {
+      width:100%; padding:11px 14px; border:2px solid #fce7f3;
+      border-radius:12px; font-family:'Nunito',sans-serif; font-size:.93rem;
+      color:var(--brown); background:var(--cream); outline:none;
+      margin-bottom:12px; transition:border .2s;
+    }
+    .change-pass-box input:focus { border-color:var(--pink); }
+    .pass-msg { font-size:.85rem; font-weight:700; margin-top:8px; display:none; }
+
+    a.back-link {
+      display:inline-flex; align-items:center; gap:6px;
+      color:var(--pink-dark); text-decoration:none; font-weight:700;
+      font-size:.9rem; margin-top:28px;
+    }
+    a.back-link:hover { color:var(--rose); }
+  </style>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="login-screen">
+  <div class="login-box">
+    <img src="logodelemprendimiento.jpeg" alt="Logo">
+    <h2>Panel Admin</h2>
+    <p>Acceso exclusivo para el administrador</p>
+    <input type="text" id="login-user" placeholder="Usuario" autocomplete="off">
+    <input type="password" id="login-pass" placeholder="Contraseña" onkeydown="if(event.key==='Enter') doLogin()">
+    <button class="login-btn" onclick="doLogin()">🔐 Ingresar</button>
+    <div class="login-error" id="login-error">⚠️ Usuario o contraseña incorrectos</div>
+  </div>
+</div>
+
+<!-- ===== PANEL ===== -->
+<div id="admin-panel">
+  <div class="admin-nav">
+    <div class="brand">🍓 Strawberry Cream Bites</div>
+    <div class="user" id="admin-user-label"></div>
+    <button class="logout-btn" onclick="doLogout()">Cerrar sesión</button>
+  </div>
+
+  <div class="admin-body">
+    <h1>Panel de Administración</h1>
+    <p class="sub">Modifica los precios del menú. Los cambios se aplican al instante en el sitio.</p>
+
+    <!-- PRECIOS -->
+    <div class="section-title">💰 Precios del menú</div>
+
+    <div class="price-card">
+      <div class="info"><h3>🍓 1 Unidad</h3><p>Precio por unidad individual</p></div>
+      <div class="input-group">
+        <label>Precio:</label>
+        <input type="number" id="price-1" min="1" step="0.5">
+        <span class="bs">Bs.</span>
+      </div>
+    </div>
+
+    <div class="price-card">
+      <div class="info"><h3>🎁 Combo x4</h3><p>Combo de 4 unidades</p></div>
+      <div class="input-group">
+        <label>Precio:</label>
+        <input type="number" id="price-4" min="1" step="0.5">
+        <span class="bs">Bs.</span>
+      </div>
+    </div>
+
+    <div class="price-card">
+      <div class="info"><h3>🎀 Combo x6</h3><p>Combo de 6 unidades</p></div>
+      <div class="input-group">
+        <label>Precio:</label>
+        <input type="number" id="price-6" min="1" step="0.5">
+        <span class="bs">Bs.</span>
+      </div>
+    </div>
+
+    <div class="price-card">
+      <div class="info"><h3>🎉 Combo x12</h3><p>Combo de 12 unidades</p></div>
+      <div class="input-group">
+        <label>Precio:</label>
+        <input type="number" id="price-12" min="1" step="0.5">
+        <span class="bs">Bs.</span>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="savePrices()">💾 Guardar precios</button>
+    <div class="success-msg" id="save-msg">✅ ¡Precios guardados! Recarga el sitio para verlos aplicados.</div>
+
+    <!-- CAMBIAR CONTRASEÑA -->
+    <div class="section-title">🔑 Cambiar contraseña</div>
+    <div class="change-pass-box">
+      <h3>Actualiza tu contraseña de acceso</h3>
+      <input type="password" id="pass-current" placeholder="Contraseña actual">
+      <input type="password" id="pass-new"     placeholder="Nueva contraseña">
+      <input type="password" id="pass-confirm" placeholder="Confirmar nueva contraseña">
+      <button class="save-btn" onclick="changePassword()">🔒 Cambiar contraseña</button>
+      <div class="pass-msg" id="pass-msg"></div>
+    </div>
+
+    <a href="index.html" class="back-link">← Volver al sitio</a>
+  </div>
+</div>
+
+<script>
+  // ===== CREDENCIALES POR DEFECTO (se guardan en localStorage) =====
+  const DEFAULT_USER = 'admin';
+  const DEFAULT_PASS = 'SCB2026';
+
+  function getUser() { return localStorage.getItem('scb_admin_user') || DEFAULT_USER; }
+  function getPass() { return localStorage.getItem('scb_admin_pass') || DEFAULT_PASS; }
+
+  // ===== PRECIOS (se leen/guardan en localStorage) =====
+  const PRICE_KEYS = { 1:'scb_price_1', 4:'scb_price_4', 6:'scb_price_6', 12:'scb_price_12' };
+  const DEFAULT_PRICES = { 1:5, 4:19, 6:28, 12:57 };
+
+  function getPrice(units) {
+    const saved = localStorage.getItem(PRICE_KEYS[units]);
+    return saved !== null ? parseFloat(saved) : DEFAULT_PRICES[units];
+  }
+
+  function loadPriceInputs() {
+    document.getElementById('price-1' ).value = getPrice(1);
+    document.getElementById('price-4' ).value = getPrice(4);
+    document.getElementById('price-6' ).value = getPrice(6);
+    document.getElementById('price-12').value = getPrice(12);
+  }
+
+  function savePrices() {
+    const p1  = parseFloat(document.getElementById('price-1' ).value);
+    const p4  = parseFloat(document.getElementById('price-4' ).value);
+    const p6  = parseFloat(document.getElementById('price-6' ).value);
+    const p12 = parseFloat(document.getElementById('price-12').value);
+    if ([p1,p4,p6,p12].some(v => isNaN(v) || v <= 0)) {
+      alert('⚠️ Todos los precios deben ser números mayores a 0.');
+      return;
+    }
+    localStorage.setItem(PRICE_KEYS[1],  p1);
+    localStorage.setItem(PRICE_KEYS[4],  p4);
+    localStorage.setItem(PRICE_KEYS[6],  p6);
+    localStorage.setItem(PRICE_KEYS[12], p12);
+    const msg = document.getElementById('save-msg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 3500);
+  }
+
+  // ===== LOGIN =====
+  function doLogin() {
+    const u = document.getElementById('login-user').value.trim();
+    const p = document.getElementById('login-pass').value;
+    const err = document.getElementById('login-error');
+    if (u === getUser() && p === getPass()) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('admin-panel').style.display  = 'block';
+      document.getElementById('admin-user-label').textContent = '👤 ' + u;
+      loadPriceInputs();
+      err.style.display = 'none';
+    } else {
+      err.style.display = 'block';
+      document.getElementById('login-pass').value = '';
+    }
+  }
+
+  function doLogout() {
+    document.getElementById('admin-panel').style.display  = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('login-user').value = '';
+    document.getElementById('login-pass').value = '';
+  }
+
+  // ===== CAMBIAR CONTRASEÑA =====
+  function changePassword() {
+    const current  = document.getElementById('pass-current').value;
+    const newPass  = document.getElementById('pass-new').value;
+    const confirm  = document.getElementById('pass-confirm').value;
+    const msgEl    = document.getElementById('pass-msg');
+
+    if (current !== getPass()) {
+      msgEl.textContent  = '⚠️ La contraseña actual es incorrecta.';
+      msgEl.style.color  = 'var(--rose)';
+      msgEl.style.display = 'block';
+      return;
+    }
+    if (newPass.length < 6) {
+      msgEl.textContent  = '⚠️ La nueva contraseña debe tener al menos 6 caracteres.';
+      msgEl.style.color  = 'var(--rose)';
+      msgEl.style.display = 'block';
+      return;
+    }
+    if (newPass !== confirm) {
+      msgEl.textContent  = '⚠️ Las contraseñas no coinciden.';
+      msgEl.style.color  = 'var(--rose)';
+      msgEl.style.display = 'block';
+      return;
+    }
+    localStorage.setItem('scb_admin_pass', newPass);
+    document.getElementById('pass-current').value = '';
+    document.getElementById('pass-new').value     = '';
+    document.getElementById('pass-confirm').value = '';
+    msgEl.textContent   = '✅ Contraseña actualizada correctamente.';
+    msgEl.style.color   = '#065f46';
+    msgEl.style.display = 'block';
+    setTimeout(() => msgEl.style.display = 'none', 3000);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Strawberry Cream Bites – Presentaciones</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="banner-strip">🍓 ¡Pequeños bocados, grandes momentos! &nbsp;•&nbsp; Oruro, Bolivia &nbsp;•&nbsp; Pedidos por WhatsApp 📲</div>
+<nav>
+  <div class="nav-logo"><img src="logodelemprendimiento.jpeg" alt="Logo"><span>Strawberry<br>Cream Bites</span></div>
+  <div class="nav-links">
+    <a href="index.html"><span>🏠 </span>Inicio</a>
+    <a href="nosotros.html"><span>💛 </span>Nosotros</a>
+    <a href="productos.html"><span>🍫 </span>Productos</a>
+    <a href="presentaciones.html" class="active"><span>🎁 </span>Presentaciones</a>
+    <a href="ubicacion.html"><span>📍 </span>Ubicación</a>
+    <a href="contacto.html"><span>✉️ </span>Contacto</a>
+  </div>
+  <button class="cart-btn" onclick="toggleCart()">🛒 Carrito <span id="cart-count">0</span></button>
+</nav>
+
+<div class="section">
+  <h2 class="section-title">Presentaciones</h2>
+  <p class="section-sub">Elige la cantidad perfecta para tu ocasión especial. Pequeños detalles para disfrutar y compartir. 🎁</p>
+  <div class="pres-grid">
+    <div class="pres-card"><div class="pres-num">1</div><h3>Unidad</h3><div class="pres-price">5 Bs.</div><div class="pres-unit">por unidad individual</div><p style="font-size:.82rem;color:var(--brown-mid);margin-top:8px;">Perfecta para darte un gustito o probar un sabor nuevo.</p><button onclick="addToCartQuick(1,5)">Agregar al carrito</button></div>
+    <div class="pres-card featured"><div class="pres-num">4</div><h3>Combo Pequeño</h3><div class="pres-price">19 Bs.</div><div class="pres-unit">ahorra vs. precio individual</div><p style="font-size:.82rem;color:var(--brown-mid);margin-top:8px;">Ideal para compartir con alguien especial o darte un capricho.</p><button onclick="addToCartQuick(4,19)">Agregar al carrito</button></div>
+    <div class="pres-card featured"><div class="pres-num">6</div><h3>Combo Mediano</h3><div class="pres-price">28 Bs.</div><div class="pres-unit">el más popular 🔥</div><p style="font-size:.82rem;color:var(--brown-mid);margin-top:8px;">La opción perfecta para reuniones pequeñas o regalo.</p><button onclick="addToCartQuick(6,28)">Agregar al carrito</button></div>
+    <div class="pres-card"><div class="pres-num">12</div><h3>Combo Grande</h3><div class="pres-price">57 Bs.</div><div class="pres-unit">¡ideal para festejar!</div><p style="font-size:.82rem;color:var(--brown-mid);margin-top:8px;">Perfecto para cumpleaños, eventos o celebraciones especiales.</p><button onclick="addToCartQuick(12,57)">Agregar al carrito</button></div>
+  </div>
+  <div style="margin-top:52px;">
+    <h2 class="section-title">Nuestros Toppings</h2>
+    <p class="section-sub">Siete variedades únicas para elegir en tu pedido.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;max-width:800px;margin:0 auto;">
+      <div style="background:var(--white);border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 4px 14px rgba(219,39,119,.1);"><div style="font-size:2rem;">🌈</div><h4 style="color:var(--rose);margin:6px 0 2px;font-size:.95rem;">Arcoíris</h4><p style="font-size:.78rem;color:var(--brown-mid);">Chispas de colores</p></div>
+      <div style="background:var(--white);border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 4px 14px rgba(219,39,119,.1);"><div style="font-size:2rem;">🧠</div><h4 style="color:var(--rose);margin:6px 0 2px;font-size:.95rem;">Choconuez</h4><p style="font-size:.78rem;color:var(--brown-mid);">Almendras y nueces</p></div>
+      <div style="background:var(--white);border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 4px 14px rgba(219,39,119,.1);"><div style="font-size:2rem;">🍮</div><h4 style="color:var(--rose);margin:6px 0 2px;font-size:.95rem;">Dulce de Leche</h4><p style="font-size:.78rem;color:var(--brown-mid);">Dulce de leche</p></div>
+      <div style="background:var(--white);border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 4px 14px rgba(219,39,119,.1);"><div style="font-size:2rem;">❄️</div><h4 style="color:var(--rose);margin:6px 0 2px;font-size:.95rem;">Nieve</h4><p style="font-size:.78rem;color:var(--brown-mid);">Coco rallado</p></div>
+      <div style="background:var(--white);border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 4px 14px rgba(219,39,119,.1);"><div style="font-size:2rem;">🖤</div><h4 style="color:var(--rose);margin:6px 0 2px;font-size:.95rem;">Oreo</h4><p style="font-size:.78rem;color:var(--brown-mid);">Galleta Oreo</p></div>
+      <div style="background:var(--white);border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 4px 14px rgba(219,39,119,.1);"><div style="font-size:2rem;">🌸</div><h4 style="color:var(--rose);margin:6px 0 2px;font-size:.95rem;">Rosachoc</h4><p style="font-size:.78rem;color:var(--brown-mid);">Chispas rosadas en forma de corazón</p></div>
+      <div style="background:var(--white);border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 4px 14px rgba(219,39,119,.1);"><div style="font-size:2rem;">🍫</div><h4 style="color:var(--rose);margin:6px 0 2px;font-size:.95rem;">Chocomax</h4><p style="font-size:.78rem;color:var(--brown-mid);">Chispas de chocolate</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <img src="logodelemprendimiento.jpeg" alt="Logo Strawberry Cream Bites" class="foot-logo">
+  <div class="foot-title">Strawberry Cream Bites</div>
+  <div class="social">
+    <a href="#" title="Instagram" style="color:var(--pink-light);text-decoration:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+    <a href="#" title="Facebook" style="color:var(--pink-light);text-decoration:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></a>
+    <a href="#" title="TikTok" style="color:var(--pink-light);text-decoration:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.79 1.52V6.76a4.85 4.85 0 01-1.02-.07z"/></svg></a>
+    <a href="https://wa.me/59164798734" target="_blank" style="color:var(--pink-light);text-decoration:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+  </div>
+  <p>♥ Pequeños bocados, grandes momentos ♥</p>
+  <p>Calle Óscar Peralta Soruco entre Lizárraga y 12 de Octubre · Oruro, Bolivia</p>
+  <p style="margin-top:6px;">Emprendimiento productivo © 2026. Todos los derechos reservados.</p>
+</footer>
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal">
+  <div class="cart-panel">
+    <div class="cart-header"><h2>🛒 Mi Carrito</h2><button class="close-cart" onclick="toggleCart()">✕</button></div>
+    <div class="cart-body">
+      <div class="cart-step"><h3><span class="step-badge">1</span> Elige presentación</h3><div class="option-cards" id="optionCards"><div class="opt-card" onclick="selectOption(this,'1 Unidad',5,1)"><div>🍓 1 Unidad</div><div class="opt-price">5 Bs.</div></div><div class="opt-card" onclick="selectOption(this,'Combo 4 unidades',19,4)"><div>🎁 Combo x4</div><div class="opt-price">19 Bs.</div></div><div class="opt-card" onclick="selectOption(this,'Combo 6 unidades',28,6)"><div>🎀 Combo x6</div><div class="opt-price">28 Bs.</div></div><div class="opt-card" onclick="selectOption(this,'Combo 12 unidades',57,12)"><div>🎉 Combo x12</div><div class="opt-price">57 Bs.</div></div></div></div>
+      <div class="cart-step"><h3><span class="step-badge">2</span> Cantidad de este pedido</h3><div class="qty-row"><button class="qty-btn" onclick="changeQty(-1)">−</button><span class="qty-num" id="qtyDisplay">1</span><button class="qty-btn" onclick="changeQty(1)">+</button><span style="font-size:.88rem;color:var(--brown-mid);">× <span id="selectedOptionLabel">—</span></span></div></div>
+      <div class="cart-step"><h3><span class="step-badge">3</span> Elige los sabores <span id="topping-limit-info" style="font-size:.8rem;color:var(--brown-mid);font-weight:600;">(elige una presentación primero)</span></h3><div id="topping-grid-container"></div></div>
+      <button class="btn-add" id="btn-add" onclick="addToCart()">➕ Agregar al carrito</button>
+      <hr class="divider">
+      <h3 style="font-size:1rem;color:var(--rose);margin-bottom:12px;">🧾 Tu pedido</h3>
+      <div id="cartItems"><div class="empty-cart"><div class="ec-icon">🛒</div><p>Tu carrito está vacío.</p></div></div>
+      <div id="cartTotalRow" style="display:none;" class="cart-total-row"><span>Total a pagar:</span><span id="cartTotal">0 Bs.</span></div>
+      <div id="cartActions" style="display:none;margin-top:14px;"><a id="cartWaLink" href="#" target="_blank" class="wa-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Enviar pedido por WhatsApp 🍓</a><button onclick="clearCart()" style="margin-top:10px;background:none;border:2px solid #fce7f3;border-radius:22px;padding:10px;width:100%;color:var(--brown-mid);font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.88rem;">🗑️ Vaciar carrito</button></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="cart.js"></script>
+</body>
+</html>
